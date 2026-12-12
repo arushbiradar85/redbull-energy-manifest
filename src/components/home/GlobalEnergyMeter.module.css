@@ -1,0 +1,147 @@
+/* src/components/home/GlobalEnergyMeter.module.css */
+
+.meter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.compact {
+  gap: var(--space-2);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.labelText {
+  color: var(--text-muted);
+}
+
+.labelValue {
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+.track {
+  position: relative;
+  height: 6px;
+  background: var(--bg-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.compact .track {
+  height: 4px;
+  border-radius: 2px;
+}
+
+.fill {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(90deg, var(--energy-athlete), var(--energy-creator), var(--energy-explorer), var(--energy-gamer));
+  background-size: 300% 100%;
+  border-radius: 3px;
+  transition: width var(--duration-slow) var(--ease-out-expo);
+  animation: gradient-shift 8s ease-in-out infinite;
+}
+
+.compact .fill {
+  border-radius: 2px;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: pulse-energy var(--pulse-period) ease-in-out infinite;
+}
+
+.markers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-subtle);
+  transform: translateX(-50%);
+  transition: all var(--duration-base) var(--ease-power);
+}
+
+.markerReached {
+  background: var(--energy-core);
+  box-shadow: 0 0 8px var(--energy-core);
+  width: 3px;
+}
+
+.milestones {
+  position: fixed;
+  bottom: var(--space-8);
+  right: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: var(--z-toast);
+  pointer-events: none;
+}
+
+.milestoneToast {
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg-elevated);
+  border: 1px solid var(--energy-core);
+  border-radius: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-caption);
+  color: var(--energy-core);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  animation: slideInRight 0.5s var(--ease-out-expo) forwards, fadeOut 0.5s var(--ease-power) 4s forwards;
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .milestones {
+    bottom: var(--space-4);
+    right: var(--space-4);
+    left: var(--space-4);
+  }
+  
+  .milestoneToast {
+    font-size: var(--fs-micro);
+    padding: var(--space-2) var(--space-4);
+  }
+}

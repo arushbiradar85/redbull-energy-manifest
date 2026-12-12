@@ -1,0 +1,183 @@
+/* ==========================================================================
+   RED BULL ENERGY MANIFEST — DESIGN TOKENS
+   Single source of truth for all design decisions.
+   Consumed by Tailwind via CSS variables and globals.css
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* ===== CORE BRAND COLORS (Official Design Manual) ===== */
+    --color-red-bull-red: #CC1E4A;
+    --color-red-bull-blue: #1E3B70;
+    --color-red-bull-yellow: #FFC906;
+    --color-red-bull-white: #FFFFFF;
+    --color-red-bull-black: #000000;
+    --color-red-bull-gray: #4A4A49;
+    --color-red-bull-light-gray: #F2F2F2;
+
+    /* ===== SEMANTIC ENERGY TOKENS ===== */
+    --energy-athlete: #CC1E4A;
+    --energy-creator: #1E3B70;
+    --energy-explorer: #FFC906;
+    --energy-gamer: #00FFAA;
+    --energy-core: #FFFFFF;
+
+    /* ===== STATE TOKENS ===== */
+    --bg-primary: var(--color-red-bull-black);
+    --bg-secondary: #0A0A0A;
+    --bg-elevated: #141414;
+    --bg-overlay: rgba(0, 0, 0, 0.8);
+    --text-primary: var(--color-red-bull-white);
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --text-inverse: var(--color-red-bull-black);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-default: rgba(255, 255, 255, 0.16);
+    --border-active: var(--energy-core);
+    --focus-ring: 0 0 0 2px var(--energy-core), 0 0 0 4px var(--bg-primary);
+
+    /* ===== TYPOGRAPHY ===== */
+    --font-display: 'Neue Haas Unica Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-body: 'Neue Haas Unica Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+    /* Fluid type scale using clamp() */
+    --fs-hero: clamp(4rem, 12vw, 14rem);
+    --fs-display: clamp(3rem, 8vw, 8rem);
+    --fs-h1: clamp(2rem, 5vw, 4rem);
+    --fs-h2: clamp(1.5rem, 3.5vw, 2.5rem);
+    --fs-h3: clamp(1.25rem, 2.5vw, 1.75rem);
+    --fs-body-lg: clamp(1.125rem, 1.5vw, 1.25rem);
+    --fs-body: 1rem;
+    --fs-body-sm: 0.875rem;
+    --fs-caption: 0.75rem;
+    --fs-micro: 0.625rem;
+
+    /* Variable font axes */
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-bold: 700;
+    --wd-normal: 100;
+    --wd-condensed: 85;
+    --wd-extended: 115;
+
+    /* ===== SPACING SYSTEM (4px base unit) ===== */
+    --space-unit: 4px;
+    --space-1: calc(var(--space-unit) * 1);
+    --space-2: calc(var(--space-unit) * 2);
+    --space-3: calc(var(--space-unit) * 3);
+    --space-4: calc(var(--space-unit) * 4);
+    --space-5: calc(var(--space-unit) * 5);
+    --space-6: calc(var(--space-unit) * 6);
+    --space-8: calc(var(--space-unit) * 8);
+    --space-10: calc(var(--space-unit) * 10);
+    --space-12: calc(var(--space-unit) * 12);
+    --space-16: calc(var(--space-unit) * 16);
+    --space-20: calc(var(--space-unit) * 20);
+    --space-24: calc(var(--space-unit) * 24);
+    --space-32: calc(var(--space-unit) * 32);
+
+    /* ===== LAYOUT ===== */
+    --container-narrow: 720px;
+    --container-base: 1200px;
+    --container-wide: 1600px;
+    --container-full: 100%;
+    --grid-columns: 12;
+    --grid-gap: clamp(1.5rem, 4vw, 4rem);
+
+    /* ===== MOTION TOKENS ===== */
+    --ease-power: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+
+    --duration-instant: 150ms;
+    --duration-fast: 300ms;
+    --duration-base: 500ms;
+    --duration-slow: 800ms;
+    --duration-cinematic: 1200ms;
+
+    /* Scroll choreography */
+    --scroll-scrub: 0.5;
+    --scroll-anticipation: 0.15;
+    --parallax-depth-1: 0.15;
+    --parallax-depth-2: 0.3;
+    --parallax-depth-3: 0.5;
+
+    /* Micro-interactions */
+    --hover-lift: translateY(-4px);
+    --hover-scale: scale(1.02);
+    --press-scale: scale(0.98);
+
+    /* Energy pulse (global rhythm) */
+    --pulse-period: 4s;
+    --pulse-intensity: 0.15;
+
+    /* ===== Z-INDEX SCALE ===== */
+    --z-behind: -1;
+    --z-base: 0;
+    --z-raised: 10;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal-backdrop: 400;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+    --z-toast: 800;
+
+    /* ===== BREAKPOINTS (for reference, not used directly in CSS) ===== */
+    --bp-xs: 320px;
+    --bp-sm: 640px;
+    --bp-md: 768px;
+    --bp-lg: 1024px;
+    --bp-xl: 1280px;
+    --bp-2xl: 1536px;
+    --bp-3xl: 1920px;
+  }
+
+  /* ===== REDUCED MOTION OVERRIDE ===== */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-instant: 0ms;
+      --duration-fast: 0ms;
+      --duration-base: 0ms;
+      --duration-slow: 0ms;
+      --duration-cinematic: 0ms;
+      --pulse-period: 0s;
+      --scroll-scrub: 0;
+      --parallax-depth-1: 0;
+      --parallax-depth-2: 0;
+      --parallax-depth-3: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ===== HIGH CONTRAST MODE ===== */
+  @media (prefers-contrast: more) {
+    :root {
+      --border-subtle: var(--border-default);
+      --text-secondary: var(--text-primary);
+      --text-muted: var(--text-secondary);
+    }
+  }
+}
+
+/* ===== CSS CUSTOM PROPERTY FALLBACKS FOR OLDER BROWSERS ===== */
+@supports not (color: rgb(0 0 0 / 0.5)) {
+  :root {
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-default: rgba(255, 255, 255, 0.16);
+    --bg-overlay: rgba(0, 0, 0, 0.8);
+  }
+}
