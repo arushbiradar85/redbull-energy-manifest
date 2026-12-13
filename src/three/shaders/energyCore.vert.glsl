@@ -9,7 +9,6 @@ uniform vec2 uResolution;
 uniform float uZoneIndex; // 0-3 for athlete/creator/explorer/gamer
 uniform bool uReducedMotion;
 
-attribute vec3 aPosition;
 attribute vec3 aVelocity;
 attribute float aSize;
 attribute float aPhase;
@@ -122,37 +121,42 @@ float zoneShape(vec3 pos, float zoneIndex, float time) {
 }
 
 void main() {
-  vec3 position = aPosition;
-  
+  // Use the built-in `position` attribute (auto-declared by three.js and
+  // provided by the BufferGeometry) — not a custom aPosition.
+  vec3 pos = position;
+
   if (!uReducedMotion) {
     // Time-based organic movement
-    float noise = snoise(position * 0.5 + uTime * 0.1 + aPhase);
-    position += normalize(aVelocity) * noise * 0.1 * uEnergyLevel;
-    
+    float noise = snoise(pos * 0.5 + uTime * 0.1 + aPhase);
+    pos += normalize(aVelocity) * noise * 0.1 * uEnergyLevel;
+
     // Scroll-responsive morphing
     float morphFactor = smoothstep(0.0, 1.0, uScrollProgress);
-    float targetShape = zoneShape(position, uZoneIndex, uTime);
-    position = mix(position, normalize(position) * (1.0 + targetShape * 0.3), morphFactor * 0.5);
-    
+    float targetShape = zoneShape(pos, uZoneIndex, uTime);
+    pos = mix(pos, normalize(pos) * (1.0 + targetShape * 0.3), morphFactor * 0.5);
+
     // Mouse interaction
     vec2 mouseNorm = (uMouse / uResolution) * 2.0 - 1.0;
-    float mouseDist = length(position.xy - vec3(mouseNorm, 0.0).xy);
+    float mouseDist = length(pos.xy - mouseNorm);
     if (mouseDist < 0.5) {
-      position.xy += (position.xy - vec3(mouseNorm, 0.0).xy) * (0.5 - mouseDist) * 0.1;
+      pos.xy += (pos.xy - mouseNorm) * (0.5 - mouseDist) * 0.1;
     }
   }
-  
+
   // Size pulsing with energy
   float pulse = 1.0 + 0.3 * sin(uTime * 2.0 + aPhase * 10.0) * uEnergyLevel;
   vSize = aSize * pulse;
-  
+
   // Color based on zone and intensity
   float intensity = smoothstep(0.0, 1.0, uEnergyLevel);
   vIntensity = intensity;
   vColor = mix(aColor, vec3(1.0), intensity * 0.5);
-  
-  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-  vWorldPosition = (modelMatrix * vec4(position, 1.0)).xyz;
+
+  vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+  vWorldPosition = (modelMatrix * vec4(pos, 1.0)).xyz;
   gl_Position = projectionMatrix * mvPosition;
-  gl_PointSize = vSize * (300.0 / -mvPosition.z);
+  // Perspective-correct point size scaled to viewport height, clamped so
+  // 50k additive points read as particles instead of saturating to white
+  float pointSize = vSize * (uResolution.y * 0.035) / -mvPosition.z;
+  gl_PointSize = clamp(pointSize, 1.0, 24.0);
 }

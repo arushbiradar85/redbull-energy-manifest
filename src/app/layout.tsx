@@ -1,14 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
 import '@/styles/globals.css'
-
-// Font loading strategy: preload variable font, fallback to system
-const neueHaasUnica = {
-  variable: '--font-display, --font-body',
-  display: 'swap',
-  preload: true,
-  fallback: ['system-ui', 'sans-serif'],
-}
 
 export const metadata: Metadata = {
   title: {
@@ -70,15 +61,6 @@ export default function RootLayout({
         <link rel="preconnect" href="https://api.redbull.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         
-        {/* Critical font preload */}
-        <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          href="/fonts/neue-haas-unica-pro-variable.woff2"
-          crossOrigin="anonymous"
-        />
-        
         {/* Theme color for browser UI */}
         <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
       </head>
@@ -91,13 +73,10 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        {/* Three.js canvas container - persistent across routes */}
-        <div id="three-canvas-container" className="three-canvas" aria-hidden="true" />
+        {/* Three.js canvas container is rendered by ThreeProvider (fixed background) */}
 
-        {/* Main content area */}
-        <main id="main-content" className="relative z-base min-h-screen">
-          {children}
-        </main>
+        {/* Page content (each page provides its own <main id="main-content">) */}
+        {children}
 
         {/* Global energy meter (persistent) */}
         <div id="global-energy-meter" className="fixed top-0 left-0 right-0 z-fixed h-1 bg-secondary" aria-hidden="true">

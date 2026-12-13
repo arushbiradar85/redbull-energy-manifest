@@ -1,9 +1,8 @@
 'use client'
 
 import { useMemo, useRef, useEffect } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { Points, BufferGeometry, BufferAttribute, ShaderMaterial, AdditiveBlending, Color } from 'three'
-import { useThreeContext } from '@/three/ThreeProvider'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useThreeStore } from '@/store/threeStore'
 import { sceneManager } from '@/three/scenes/SceneManager'
@@ -143,24 +142,15 @@ export function EnergyCoreScene({ zoneIndex, scrollProgress, energyLevel, zoneCo
     })
   }, [])
   
+  // Just render the points - they'll be rendered inside the shared Canvas from ThreeProvider
   return (
-    <Canvas
-      camera={{ position: [0, 0, 5], fov: 50 }}
-      gl={{ 
-        antialias: true, 
-        alpha: true, 
-        preserveDrawingBuffer: false,
-        powerPreference: 'high-performance',
-      }}
-      style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0 }}
-    >
-      <color attach="background" args={['#000000']} />
+    <>
       <EnergyCorePoints
         zoneIndex={zoneIndex}
         scrollProgress={scrollProgress}
         energyLevel={energyLevel}
         zoneColor={zoneColor}
       />
-    </Canvas>
+    </>
   )
 }

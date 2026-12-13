@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef, useEffect } from 'react'
-import { EnergyCoreScene } from '@/three/scenes/EnergyCoreScene'
 import { useThreeContext } from '@/three/ThreeProvider'
 import { cn } from '@/lib/utils'
 import styles from './Hero.module.css'
@@ -9,10 +8,10 @@ import styles from './Hero.module.css'
 export function Hero() {
   const { scrollProgress } = useThreeContext()
   const heroRef = useRef<HTMLElement>(null)
-  
+
   const zoneColor = 'var(--energy-core)'
-  const zoneIndex = 0
-  const energyLevel = scrollProgress
+  // Baseline energy keeps the particle core visible at the top of the page
+  const energyLevel = 0.35 + scrollProgress * 0.65
   
   useEffect(() => {
     const st = ScrollTrigger.create({
@@ -34,16 +33,8 @@ export function Hero() {
       className={cn(styles['hero'], 'relative min-h-screen flex items-center justify-center overflow-hidden')}
       aria-labelledby="hero-headline"
     >
-      {/* Three.js Energy Core Canvas */}
-      <div className={styles['canvasWrapper']} aria-hidden="true">
-        <EnergyCoreScene
-          zoneIndex={zoneIndex}
-          scrollProgress={scrollProgress}
-          energyLevel={energyLevel}
-          zoneColor={zoneColor}
-        />
-      </div>
-      
+      {/* The 3D energy core lives in the fixed background Canvas (ThreeProvider) */}
+
       {/* Gradient overlay for text readability */}
       <div className={styles['gradientOverlay']} aria-hidden="true" />
       

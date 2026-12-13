@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <Providers>
       <EnergyProvider>
-        <div className="relative min-h-screen bg-primary">
+        <div className="relative min-h-screen">
           {/* Persistent header */}
           <Header />
           

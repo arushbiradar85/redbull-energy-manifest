@@ -364,8 +364,8 @@
   }
 
   .btn-energy {
-    background: linear-gradient(135deg, var(--energy-athlete), var(--energy-gamer));
-    color: var(--text-inverse);
+    background-color: var(--color-red-bull-red);
+    color: var(--color-red-bull-white);
     border: none;
   }
 
