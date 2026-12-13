@@ -1,0 +1,223 @@
+/* src/components/home/Hero.module.css */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.canvasWrapper {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-behind);
+}
+
+.gradientOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  pointer-events: none;
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: var(--z-raised);
+  width: 100%;
+  max-width: var(--container-base);
+  padding: 0 var(--grid-gap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.zoneBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--space-2);
+  backdrop-filter: blur(16px);
+}
+
+.zoneDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--zone-color);
+  box-shadow: 0 0 16px var(--zone-color);
+  animation: pulse-energy var(--pulse-period) ease-in-out infinite;
+}
+
+.zoneLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.zoneDesc {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.headline {
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-bold);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  background: var(--text-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.subhead {
+  font-size: var(--fs-body-lg);
+  color: var(--text-secondary);
+  max-width: 60ch;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.ctaPrimary {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--fs-body-sm);
+}
+
+.ctaPrimary svg {
+  margin-left: var(--space-2);
+  transition: transform var(--duration-fast) var(--ease-power);
+}
+
+.ctaPrimary:hover svg {
+  transform: translateX(4px);
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-body-sm);
+}
+
+.ctaSecondary svg {
+  flex-shrink: 0;
+}
+
+.scrollIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: var(--space-8);
+}
+
+.scrollIndicator svg {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.scrollText {
+  opacity: 0.6;
+}
+
+.heroEnergyMeter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--bg-secondary);
+  z-index: var(--z-fixed);
+}
+
+.heroEnergyFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--energy-athlete), var(--energy-creator), var(--energy-explorer), var(--energy-gamer));
+  background-size: 300% 100%;
+  animation: gradient-shift 8s ease-in-out infinite;
+  border-radius: 0 0 var(--space-2) var(--space-2);
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .headline {
+    font-size: clamp(2.5rem, 15vw, 5rem);
+  }
+  
+  .subhead {
+    font-size: var(--fs-body);
+  }
+  
+  .ctaGroup {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .ctaPrimary,
+  .ctaSecondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 100vh;
+    padding: var(--space-8) 0;
+  }
+  
+  .content {
+    gap: var(--space-6);
+  }
+}

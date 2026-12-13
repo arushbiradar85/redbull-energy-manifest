@@ -3,6 +3,7 @@
    Base resets, typography, utilities, and component primitives
    ========================================================================== */
 
+@import "tailwindcss";
 @import './tokens.css';
 
 @layer base {

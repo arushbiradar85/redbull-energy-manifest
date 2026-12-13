@@ -1,15 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  experimental: {
-    turbo: {
-      rules: {
-        '*.glsl': ['raw-loader'],
-        '*.vs': ['raw-loader'],
-        '*.fs': ['raw-loader'],
-      },
-    },
-    optimizePackageImports: ['three', 'gsap', 'lenis', 'zustand'],
+  webpack: (config, { isServer, dev }) => {
+    // Add raw-loader for GLSL shader files
+    config.module.rules.push({
+      test: /\.(glsl|vs|fs|vert|frag)$/,
+      use: [
+        {
+          loader: 'raw-loader',
+          options: {
+            esModule: false,
+          },
+        },
+      ],
+      exclude: /node_modules/,
+    })
+    return config
   },
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -50,4 +56,4 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+export default nextConfig
