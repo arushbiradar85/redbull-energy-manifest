@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  output: 'export',
+  basePath: '/redbull-energy-manifest',
+  trailingSlash: true,
   webpack: (config, { isServer, dev }) => {
     // Add raw-loader for GLSL shader files
     config.module.rules.push({
